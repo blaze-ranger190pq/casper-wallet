@@ -3,14 +3,14 @@ import { useForm } from 'react-hook-form';
 import { UseFormProps } from 'react-hook-form/dist/types/form';
 import { yupResolver } from '@hookform/resolvers/yup/dist/yup';
 import {
-  usePasswordRule,
-  useConfirmPasswordRule
+  useCreatePasswordRule,
+  useRepeatPasswordRule
 } from '@libs/ui/forms/form-validation-rules';
 
 export function useCreatePasswordForm() {
   const formSchema = Yup.object().shape({
-    password: usePasswordRule(),
-    confirmPassword: useConfirmPasswordRule('password')
+    password: useCreatePasswordRule(),
+    confirmPassword: useRepeatPasswordRule('password')
   });
 
   const formOptions: UseFormProps = {
