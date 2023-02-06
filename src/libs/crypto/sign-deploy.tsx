@@ -32,5 +32,4 @@ export const signDeploy = (
   }
 
   return signature;
-  // return new Uint8Array([]);
 };
